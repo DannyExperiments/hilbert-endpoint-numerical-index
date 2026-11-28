@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe directions in a complex Hilbert plane</title>
+<style>
+:root{color-scheme:light;font:1rem/1.55 system-ui,sans-serif;color:#193a44;background:#f9f8f1}
+body{max-width:850px;margin:0 auto;padding:clamp(16px,4vw,36px)}
+h1{font:clamp(1.8rem,5vw,3rem)/1.12 Georgia,serif;margin:.2em 0}
+h2{font:1.35rem/1.25 Georgia,serif;margin:1em 0 .25em}
+p{margin:.5em 0 1em}.row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(240px,1fr);gap:1em;align-items:center}
+canvas{width:100%;height:auto;display:block;touch-action:none;cursor:grab}
+label{display:block;font-weight:600}input{width:min(260px,95%);accent-color:#146f68}button{padding:.4em .65em;background:#f9f8f1;color:#193a44;border:1px solid #829791;border-radius:6px;margin:0 .2em .4em 0;font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #a55732}output{display:block;font-variant-numeric:tabular-nums}
+.box{padding:15px 18px;background:#e8efe8;border-radius:12px}.legend{font-size:.9rem}.dot{color:#146f68}.ring{color:#a55732}
+@media(max-width:625px){.row{grid-template-columns:1fr}canvas{max-height:290px;object-fit:contain}}
+</style>
+<h1>Which directions measure the norm?</h1>
+<p>In the plane spanned by two orthonormal vectors, a complex unit vector up to common phase is a point on a sphere. Its height is <i>z</i> = |u₁|² − |u₂|². The poles are the two coordinate directions.</p>
+<div class="row"><div><canvas width="540" height="520" id="sphere" aria-label="Sphere showing the admissible polar caps in teal and their boundaries in copper"></canvas><div class="legend"><span class="dot">●</span> Admissible probe &nbsp; <span class="ring">━</span> Cap boundary</div></div>
+<div><h2>Open the polar caps</h2>
+<p>A probe is admitted when min(|u₁|, |u₂|) ≤ s, or equivalently |z| ≥ 1 − 2s².</p>
+<label for="param">Probe parameter s</label><input id="param" type="range" min="0" max="1000" value="400">
+<div><button data-s="0">Poles</button><button data-s="0.2">Explicit example</button><button data-s="0.5">Full sphere</button></div>
+<label for="tilt">Tilt the sphere</label><input id="tilt" type="range" min="-75" max="75" value="18">
+<div class="box" aria-live="polite"><output id="measure"></output><output id="estimate"></output></div></div></div>
+<h2>What this view establishes</h2>
+<p>The rank-one test T₀ sends e₂ to e₁ and kills its orthogonal complement. At a displayed direction, its quadratic value has modulus |u₁u₂| = √(1 − z²)/2. The largest value on the caps is attained at their boundary. It gives the upper bound s√(1−s²) for the numerical index. At the explicit example the independent compression estimate gives 2/17 ≤ n ≤ 2/5.</p>
+<p>The sphere depicts the two-dimensional coordinate plane. The proof treats all bounded operators, including those acting outside this plane, and establishes the full interval by continuity.</p>
+<script>
+'use strict';
+const c=document.querySelector('#sphere'),ctx=c.getContext('2d'),slider=document.querySelector('#param'),tilt=document.querySelector('#tilt');
+let p=0.2,rot=0.55,last=null;
+function render(){
+ const z0=1-2*p,alpha=Number(tilt.value)*Math.PI/180;
+ const project=(z,angle)=>{const r=Math.sqrt(Math.max(0,1-z*z)),x=r*Math.cos(angle+rot),y=r*Math.sin(angle+rot);return [270+225*x,260-225*(z*Math.cos(alpha)-y*Math.sin(alpha)),y*Math.cos(alpha)+z*Math.sin(alpha)]};
+ ctx.clearRect(0,0,540,520);ctx.fillStyle='#e9ede7';ctx.beginPath();ctx.arc(270,260,225,0,2*Math.PI);ctx.fill();
+ for(let lat=-90;lat<=90;lat+=4.5){const z=Math.sin(lat*Math.PI/180),n=Math.max(1,Math.round(106*Math.cos(lat*Math.PI/180)));
+ for(let j=0;j<n;j++){const [x,y,d]=project(z,Math.PI*2*j/n);if(d<-.005)continue;const active=Math.abs(z)>=z0-1e-10;ctx.fillStyle=active?(d>.35?'#146f68':'#78a69f'):'#becac6';ctx.beginPath();ctx.arc(x,y,active?3.1:1.7,0,Math.PI*2);ctx.fill();}}
+ ctx.strokeStyle='#a55732';ctx.lineWidth=3;for(const z of new Set([z0,-z0])){ctx.beginPath();let pen=false;for(let j=0;j<=240;j++){const [x,y,d]=project(z,Math.PI*2*j/240);if(d<0){pen=false;continue;}if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y);pen=true;}ctx.stroke();}
+ const exact=p===0?'0':p===0.2?'1/√5':p===0.5?'1/√2':Math.sqrt(p).toFixed(4);
+ document.querySelector('#measure').textContent='s = '+exact+'; boundary |z| = '+z0.toFixed(3);
+ document.querySelector('#estimate').textContent=p===0?'Endpoint index = 0':p===0.5?'Endpoint index = 1/2':p===0.2?'Explicit bounds: 2/17 ≤ n ≤ 2/5':'Rank-one upper bound ≈ '+Math.sqrt(p*(1-p)).toFixed(4);
+}
+slider.oninput=()=>{p=Number(slider.value)/2000;render()};tilt.oninput=render;
+document.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{p=Number(b.dataset.s);slider.value=2000*p;render()});
+c.onpointerdown=e=>{last=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!last)return;rot+=(e.clientX-last[0])*.012;tilt.value=Math.max(-75,Math.min(75,Number(tilt.value)+(e.clientY-last[1])*.5));last=[e.clientX,e.clientY];render()};
+c.onpointerup=c.onpointercancel=()=>{last=null};render();
+</script></html>

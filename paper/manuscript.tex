@@ -1,0 +1,196 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,geometry}
+\geometry{margin=1in}
+\raggedbottom
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\title[Numerical indices with a fixed Hilbert endpoint]{Numerical indices with a fixed complex Hilbert endpoint}
+\date{}
+\begin{document}
+\begin{abstract}
+Given any complex Hilbert space of dimension at least two, each value in
+$[0,1/2]$ occurs as the numerical index of a norm-one isomorphism with
+that Hilbert space as its domain, and also with that space as its codomain.
+This answers a question of Quero de la Rosa. We vary the norm on the other
+endpoint by widening a set of unit vectors used to measure its outputs.
+Uniform control of the resulting quadratic and operator norms gives a
+continuous path between the two extreme indices. One explicit renorming
+has index between $2/17$ and $2/5$ in every dimension.
+\end{abstract}
+\maketitle
+
+\section{The endpoint question}
+For a norm-one operator $G:X\to Y$ between complex Banach spaces,
+$n_G$ is the largest $c\ge0$ such that for every $T\in\LL(X,Y)$,
+\begin{equation}\label{eq:def}
+ \max_{|\omega|=1}\nm{G+\omega T}\ge 1+c\nm T .
+\end{equation}
+Kadets et al.\ \cite[Props.~4.12--4.13]{kadets} show that the presence of
+one complex Hilbert endpoint of dimension greater than one gives
+$n_G\le 1/2$. When both endpoints are such Hilbert spaces, only $0$ and
+$1/2$ can occur. Quero de la Rosa asks whether a value strictly between
+them can occur when just one endpoint is required to be Hilbert
+\cite[Conclusions and open problems, Problem~5]{quero}.
+
+\begin{theorem}\label{thm:main}
+Fix a complex Hilbert space $H$, $\dim H\ge2$. For each
+$c\in[0,1/2]$ there is an equivalent norm on its underlying space such
+that the identity from $H$ onto the renormed space has norm one and
+numerical index $c$. There is also a norm-one isomorphism of index $c$
+from an equivalently normed copy of $H$ onto the prescribed $H$.
+\end{theorem}
+
+Choose orthonormal $e_1,e_2$. Our inner product is linear in the first
+variable. For $s\in[0,1/\sqrt2]$, put
+\[
+ U_s=\{u\in S_H:\min_{j=1,2}|\ip u{e_j}|\le s\},\qquad
+ \nm y_s=\sup_{u\in U_s}|\ip yu|.
+\]
+Here $S_H$ is the Hilbert unit sphere and $\nm{\cdot}_2$ is the
+Hilbert norm. The unit spheres of both $e_j^\perp$ belong to $U_0$.
+The larger of the two orthogonal projections of $y$ onto these
+hyperplanes has length at least $\nm y_2/\sqrt2$, by Bessel's
+inequality. Hence $\nm y_2/\sqrt2\le\nm y_s\le\nm y_2$.
+Write $Y_s=(H,\nm{\cdot}_s)$. Each $u\in U_s$ satisfies $\nm u_s=1$,
+so the identity $G_s:H\to Y_s$ is a norm-one isomorphism.
+
+\section{Reading the index from the probes}
+Every bounded Hilbert operator $T$ defines a bounded operator
+$H\to Y_s$, and conversely. With $T^\dagger$ its Hilbert adjoint, set
+\[
+ D_s(T)=\sup_{u\in U_s}\nm{T^\dagger u}_2,\qquad
+ Q_s(T)=\sup_{u\in U_s}|\ip{Tu}u|.
+\]
+Interchanging the two suprema in $\sup_{x\in S_H,u\in U_s}|\ip{Tx}u|$
+shows that $D_s(T)=\nm{T:H\to Y_s}$. In particular
+$\nm T_2/\sqrt2\le D_s(T)\le\nm T_2$ and $Q_s(T)\le D_s(T)$.
+
+\clearpage
+\begin{lemma}\label{lem:formula}
+The index of $G_s$ equals $\inf_{T\ne0}Q_s(T)/D_s(T)$.
+\end{lemma}
+\begin{proof}
+For $t>0$, interchange the suprema over phase and unit probe. For each
+$u$ the phase of the mixed term in the squared Hilbert norm can be
+chosen to maximize its real part. This gives
+\[
+ \max_{|\omega|=1}\nm{G_s+t\omega T}=
+ \sup_{u\in U_s}\bigl(1+2t|\ip{Tu}u|+t^2\nm{T^\dagger u}_2^2\bigr)^{1/2}.
+\]
+The phase maximum exists by continuity on the circle. The right side is
+at least $1+tQ_s(T)$ by Cauchy--Schwarz and at most
+$(1+2tQ_s(T)+t^2\nm T_2^2)^{1/2}$. At $t=1$ the lower bound shows that
+the infimum in the lemma is admissible in \eqref{eq:def}. Conversely,
+apply \eqref{eq:def} to $tT$, subtract one and divide by $t$. The upper
+bound tends after this operation to $Q_s(T)$ as $t\downarrow0$. Thus
+$cD_s(T)\le Q_s(T)$ for every admissible $c$.
+\end{proof}
+
+\begin{lemma}\label{lem:lip}
+For $0\le s\le r\le 1/\sqrt2$, one has
+$|n_{G_r}-n_{G_s}|\le6(r-s)$.
+\end{lemma}
+\begin{proof}
+Each $u\in U_r$ lies within Hilbert distance $\sqrt2(r-s)$ of $U_s$.
+Indeed, if $u\notin U_s$, let $a$ be its smaller coordinate modulus.
+Replace that coordinate by one of the same phase and modulus $s$,
+keeping the direction of the orthogonal component and rescaling it to
+length $\sqrt{1-s^2}$. The squared displacement is
+\[
+ (a-s)^2+\bigl(\sqrt{1-a^2}-\sqrt{1-s^2}\bigr)^2\le2(r-s)^2,
+\]
+since $s<a\le r$ and the absolute derivative of
+$x\mapsto\sqrt{1-x^2}$ is at most one on this interval. The two
+functions $u\mapsto |\ip{Tu}u|$ and $u\mapsto\nm{T^\dagger u}_2$
+are Lipschitz on the unit sphere, with constants $2\nm T_2$ and
+$\nm T_2$, respectively. Because $U_s\subset U_r$, both $Q$ and $D$
+increase. For $T\ne0$, suppressing the argument $T$, we obtain
+\[
+ \left|\frac{Q_r}{D_r}-\frac{Q_s}{D_s}\right|
+ \le\frac{Q_r-Q_s}{D_s}+\frac{Q_r}{D_r}\frac{D_r-D_s}{D_s}
+ \le6(r-s).
+\]
+The bound is uniform in $T$, so it passes to the infima of
+Lemma~\ref{lem:formula}.
+\end{proof}
+
+At $s=0$, the operator $T_0x=\ip{x}{e_2}e_1$ satisfies
+$Q_0(T_0)=0$ and $D_0(T_0)=1$ (use the probe $e_1$).
+At $s=1/\sqrt2$, Bessel's inequality gives $U_s=S_H$ and $D_s=\nm{\cdot}_2$.
+For a Hilbert operator $T$ write $w(T)=\sup_{u\in S_H}|\ip{Tu}u|$.
+Its real and imaginary self-adjoint parts each have norm at most $w(T)$,
+by the self-adjoint norm formula. Thus $\nm T_2\le2w(T)$.
+The rank-one $T_0$ has $w(T_0)=1/2$, achieved at $(e_1+e_2)/\sqrt2$.
+The endpoint indices are therefore $0$ and $1/2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:lip} and the intermediate value theorem give the domain
+assertion. For the codomain assertion, the Banach adjoint
+$T\mapsto T'$ is a complex-linear isometry from $\LL(H,Y_s)$ onto
+$\LL(Y_s^*,H^*)$. Indeed, $H$ and $Y_s$ are reflexive. For an operator
+$A:Y_s^*\to H^*$, pull $A'$ back to $H\to Y_s$ through the canonical
+bidual identifications to recover an operator with adjoint $A$.
+Consequently \eqref{eq:def} gives $n_{G_s'}=n_{G_s}$.
+The complex dual $H^*$ is linearly isometric to $H$ by composing
+the Riesz map with a conjugation from an orthonormal basis. Transport
+the dual operator along this isometry. Its domain $Y_s^*$ is an
+equivalently normed copy of $H^*$, and hence of $H$.
+\end{proof}
+
+\clearpage
+\section{An explicit intermediate example}
+For $0<s\le1/\sqrt2$ write $\alpha=\sqrt{1-s^2}$ and $b=s\alpha$.
+For the same $T_0$, $D_s(T_0)=1$ and $Q_s(T_0)=b$. Indeed if $a$ is
+the smaller modulus, the product of the two moduli is at most
+$a\sqrt{1-a^2}\le b$; equality holds for $u=\alpha e_1+s e_2$.
+Thus $n_{G_s}\le b$. A quantitative lower bound will ensure that the
+particular renorming we choose really has positive index.
+
+Write $Q=Q_s(T)$. Compress $T$ to $e_1^\perp$, $e_2^\perp$ and
+$\{e_1,e_2\}^\perp$ and extend each compression by zero. Each has norm
+at most $2Q$, by the Hilbert numerical-radius bound above, since its
+unit vectors in the compressed space lie in $U_s$. The zero-dimensional
+compression is the zero operator. The sum of the first two compressions
+minus the third agrees with $T$ except for its two off-diagonal scalar
+entries $B,C$ between $e_1$ and $e_2$. The four vectors
+$\alpha e_1\pm se_2$, $\alpha e_1\pm i s e_2$ lie in $U_s$.
+Subtract the quadratic values in each opposite pair to cancel the
+diagonals. The two differences give
+$2b|B+C|\le2Q$ and $2b|B-C|\le2Q$. It follows that
+$\max(|B|,|C|)\le Q/b$, which bounds the norm of the omitted block.
+Hence $D_s(T)\le\nm T_2\le (6+1/b)Q$. At $s=1/\sqrt5$ this proves
+\[
+             \frac{2}{17}\le n_{G_{1/\sqrt5}}\le\frac25.
+\]
+The inequalities give strict separation from both endpoints. The exact
+index for this particular norm is not needed for the interval theorem.
+
+A picture of the coordinate plane records the upper estimate. For a unit
+pair $(u_1,u_2)$ consider its direction modulo common complex phase.
+It has sphere coordinates
+\[
+ (2\operatorname{Re}(u_1\overline{u_2}),
+  2\operatorname{Im}(u_1\overline{u_2}),|u_1|^2-|u_2|^2).
+\]
+Writing $z$ for the last coordinate, the admissible directions form
+the polar caps $|z|\ge1-2s^2$. The quadratic modulus of $T_0$ is
+$\sqrt{1-z^2}/2$. For $s=1/\sqrt5$ its maximum lies on the two
+circles $|z|=3/5$, giving $2/5$. The compression argument controls
+the contributions from the rest of the Hilbert space.
+
+\smallskip
+\noindent\textit{Research disclosure.} ChatGPT Astra 6.2 (OpenAI Codex)
+and GPT-6.2 Sol assisted with proof review, preparation and literature
+checking under human direction. Internally reviewed, not peer reviewed.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

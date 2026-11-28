@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the version DOI."
+type: software
+title: "Numerical indices with a fixed complex Hilbert endpoint"
+authors:
+  - name: "DannyExperiments"
+repository-code: "https://github.com/DannyExperiments/hilbert-endpoint-numerical-index"
+version: "1.0.0"
+date-released: 2026-11-28
+doi: "10.5281/zenodo.24628274"
+keywords:
+  - "numerical index with respect to an operator"
+  - "complex Hilbert space"
+  - "equivalent renorming"
+  - "numerical radius"
+  - "Banach space geometry"
+  - "numerical range"
