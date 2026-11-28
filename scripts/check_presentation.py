@@ -20,7 +20,7 @@ assert r'\bibliography{references}' in tex and r'\begin{abstract}' in tex
 assert not re.search(r'\\author\s*\{[^}]+\}', tex)
 assert (paper / 'manuscript.pdf').read_bytes().startswith(b'%PDF-')
 for document in root.rglob('*.md'):
-    if '.git' in document.parts:
+    if ".git" in document.parts or document.is_relative_to(root / "formal/closing/.lake"):
         continue
     for href in re.findall(r'\]\(([^\s)]+)\)', document.read_text()):
         target = urlsplit(href)

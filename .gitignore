@@ -6,3 +6,4 @@ paper/*.fdb_latexmk
 paper/*.fls
 paper/*.log
 paper/*.out
+/formal/closing/.lake/

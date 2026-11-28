@@ -3,6 +3,7 @@
 The following tracked files are covered by the SHA-256 ledger.
 
 - `.gitattributes`
+- `.github/workflows/lean.yml`
 - `.github/workflows/pdf.yml`
 - `.github/workflows/replay.yml`
 - `.github/workflows/verify.yml`
@@ -23,6 +24,12 @@ The following tracked files are covered by the SHA-256 ledger.
 - `STATUS.md`
 - `audits/LITERATURE.md`
 - `audits/MATHEMATICAL_AUDIT.md`
+- `formal/closing/Certificate.lean`
+- `formal/closing/README.md`
+- `formal/closing/lake-manifest.json`
+- `formal/closing/lakefile.toml`
+- `formal/closing/lean-toolchain`
+- `formal/closing/verify.py`
 - `formalization/README.md`
 - `paper/BUILD.md`
 - `paper/BUILD_RECEIPT.json`

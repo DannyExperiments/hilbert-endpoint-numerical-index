@@ -20,3 +20,5 @@ latexmk -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error manuscr
 ```
 
 The PDF workflow rebuilds from source on a clean checkout using pinned GitHub actions. [Paper](paper/manuscript.pdf) · [Build workflow](.github/workflows/pdf.yml) · [Complete inventory](MANIFEST.md)
+
+Run `python3 formal/closing/verify.py` with the versions pinned in `formal/closing/` to replay the partial Lean proof. [Declarations and scope](formal/closing/README.md)
